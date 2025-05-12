@@ -4,6 +4,7 @@
   
 * {
     margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
   
 @media (prefers-reduced-motion: no-preference) {
@@ -50,9 +51,9 @@ h1, h2, h3, h4, h5, h6 {
 
 #chat-window{
     border: 1px solid black;
+    min-width: 300px;
     border-radius: 0.5rem;
     margin: 1rem 6rem 0 6rem;
-    min-width: 300px;
     border: 1px solid red;
     display: flex;
     flex-direction: column;
@@ -60,15 +61,38 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .user-message-box{
-    background-color: turquoise;
+    padding: 1rem;
+    max-width: 800px;
+    min-width: 100px;
     align-self: flex-end;
+    display: flex;
+    gap: 0.5rem;
 }
 
 .response-message-box{
-    background-color: greenyellow;
+    padding: 1rem;  
+    max-width: 800px;
+    min-width: 100px;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.avatar-container{
     align-self: flex-start;
-    max-width: 200px;
-}   
+    min-width: 20px;
+    max-width: 40px;
+    border: 1px solid black;
+    border-radius: 2rem;
+    background-color: aliceblue;
+}
+
+.message-container{
+    padding: 1rem;
+    background-color: aquamarine;
+    border-radius: 1rem;
+    font-size: 1.5rem;
+}
+
 
 input{
     display: flex;
