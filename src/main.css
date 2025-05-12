@@ -42,17 +42,46 @@ h1, h2, h3, h4, h5, h6 {
 #root, #__next {
     isolation: isolate;
 }
-main{
+
+
+#default-greeting{
+    text-align: center;
+}
+
+#chat-window{
     border: 1px solid black;
     border-radius: 0.5rem;
-    margin: 2rem 6rem;
-    min-height: 300px;
-    min-width: 100px;
+    margin: 1rem 6rem 0 6rem;
+    min-width: 300px;
+    border: 1px solid red;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
 }
 
-#default-greeting{
+.user-message-box{
+    background-color: turquoise;
+    align-self: flex-end;
+}
+
+.response-message-box{
+    background-color: greenyellow;
+    align-self: flex-start;
+    max-width: 200px;
+}   
+
+input{
+    display: flex;
+    width: 70%;
+}
+
+form{
+
+    border: 1px solid blue;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    margin: 0 6rem;
+    min-width: 300px;
+
 }
