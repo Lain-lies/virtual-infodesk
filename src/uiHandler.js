@@ -46,7 +46,7 @@ function UIrenderResponseEmulator(){
     avatarContainer.classList.add("avatar-container");
     img.src = botAvatar;
     messageContainer.classList.add("message-container");
-    messageContainer.textContent = "This is a sample response from dialogflow. This is for strictly for testing only and is subject to change in the future. Thank you so much for understanding and good luck on the development";
+    messageContainer.textContent = "This is a sample response from dialogflow. This is strictly for testing only.";
 
     messageBox.appendChild(avatarContainer);
     avatarContainer.appendChild(img)

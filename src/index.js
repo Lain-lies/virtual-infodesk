@@ -68,25 +68,25 @@ db.enableNetwork().then(() => {
 });
 
 
-// async function test(){
-//   const response = await fetch("http://localhost:3000/dialogflow", {
-//     method: "POST",
-//     headers: {
-//       "Content-Type": "application/json"
-//     },
-//     body: JSON.stringify({
-//       query_input: {
-//         text: {
-//           text: "I know french",
-//           language_code: "en-US"
-//         }
-//       }
-//     }),
-//   });
+async function test(){
+  const response = await fetch("http://localhost:3000/dialogflow", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      query_input: {
+        text: {
+          text: "I know french",
+          language_code: "en-US"
+        }
+      }
+    }),
+  });
 
-//   const data = await response.json();
+  const data = await response.json();
   
-//   console.log(data);
+  console.log(data);
 
-// }
+}
 
