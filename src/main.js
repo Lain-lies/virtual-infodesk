@@ -4,7 +4,7 @@ import {UIchatWindowInit, UIrenderUserMessageBox, UIrenderResponseEmulator} from
 const chatBox = document.querySelector("form");
 
 async function getIntent(message){
-  const response = await fetch("http://localhost:3000/dialogflow", {
+    const response = await fetch("http://localhost:3000/dialogflow", {
 
         method: "POST",
         headers: {"Content-Type": "application/json"},
@@ -17,21 +17,31 @@ async function getIntent(message){
             }
         }),
     });
-    const data = await response.json();
-    return data.queryResult.intent.displayName;   
 
+    const data = await response.json();
+    return data.queryResult;
+    // return data.queryResult.intent.displayName;   
+    
 }
 
 function infoTypeParser(raw){
     
+    const intent = raw.intent.displayName;
+    const param = raw.parameters;
+
     let type = "";
-    for(let i = 0; i < raw.length; i++){
-        let temp = raw.charAt(i);
+    let i = 0;
+    for(;i < intent.length; i+=1){
+        const temp = intent.charAt(i);
         if(temp === "_")
             break;
         type += temp;
     }
-    return type;
+    return {
+        docType: type,
+        docName: intent.slice(i+1),
+        docMeta: Object.values(param),
+    }  
 
 }
 async function userMessageSubmit(event){
@@ -42,8 +52,10 @@ async function userMessageSubmit(event){
     UIchatWindowInit();
     UIrenderUserMessageBox(message)
     UIrenderResponseEmulator();
-    const intent = await getIntent(message);
-    console.log(intent);
+    const rawData = await getIntent(message);
+    const docInfo = infoTypeParser(rawData);
+    console.log(docInfo);   
+
 }
 
 chatBox.addEventListener("submit", userMessageSubmit);
