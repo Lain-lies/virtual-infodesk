@@ -50,14 +50,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 #chat-window{
-    border: 1px solid black;
     min-width: 300px;
     border-radius: 0.5rem;
-    margin: 1rem 6rem 0 6rem;
-    border: 1px solid red;
+    margin: 10rem 6rem 1rem 6rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
+  
 }
 
 .user-message-box{
@@ -96,16 +95,19 @@ h1, h2, h3, h4, h5, h6 {
 
 input{
     display: flex;
-    width: 70%;
+    width: 80%;
+    padding: 1rem;
+    border-radius: 1rem;
+
 }
 
 form{
 
-    border: 1px solid blue;
     margin: 0 auto;
     display: flex;
     justify-content: center;
     margin: 0 6rem;
     min-width: 300px;
+    padding: 1rem;
 
 }
