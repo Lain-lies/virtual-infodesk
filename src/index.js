@@ -60,7 +60,7 @@ const uiConfig = {
 ui.start('#firebaseui-auth-container', uiConfig);
 // Initialize Firebase
 
-const collectionRef = db.collection("academicServiceInfo").doc("getSummaryOfGrades");
+const collectionRef = db.collection("DOCS").doc("getSummaryOfGrades");
 
 
 db.enableNetwork().then(() => {

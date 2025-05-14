@@ -1,29 +1,44 @@
+import firebase from 'firebase/compat/app';
 import 'firebase/compat/firestore';
 import './main.css';
+import { docsInit } from './docsHandler.js';
 import {UIchatWindowInit, UIrenderUserMessageBox, UIrenderResponseEmulator} from './uiHandler.js'
+
 const chatBox = document.querySelector("form");
-
+const firebaseApp = firebase.initializeApp({
+  apiKey: "AIzaSyDmj85RCWEhIO3SzMOePxFs8msNzjZzXOI",
+  authDomain: "virtual-desk-be.firebaseapp.com",
+  projectId: "virtual-desk-be",
+  storageBucket: "virtual-desk-be.firebasestorage.app",
+  messagingSenderId: "988507804357",
+  appId: "1:988507804357:web:3fa980dbf7408465e7d6ac",
+  measurementId: "G-NH38PNG3VV"
+});
 async function getIntent(message){
-    const response = await fetch("http://localhost:3000/dialogflow", {
 
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({
-            query_input: {
-                text: {
-                text: message,
-                language_code: "en-US"
+    try{
+        const response = await fetch("http://localhost:3000/dialogflow", {
+
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                query_input: {
+                    text: {
+                    text: message,
+                    language_code: "en-US"
+                    }
                 }
-            }
-        }),
-    });
+            }),
+        });
 
-    const data = await response.json();
-    return data.queryResult;
-    // return data.queryResult.intent.displayName;   
+        const data = await response.json();
+        return data.queryResult;
+    }
+    catch(error){
+        console.log(error); 
+    }
     
 }
-
 function infoTypeParser(raw){
     
     const intent = raw.intent.displayName;
@@ -53,10 +68,23 @@ async function userMessageSubmit(event){
     UIrenderUserMessageBox(message)
     UIrenderResponseEmulator();
     const rawData = await getIntent(message);
-    const docInfo = infoTypeParser(rawData);
-    console.log(docInfo);   
+    console.log(rawData);
+    const document = infoTypeParser(rawData);
+    console.log(doc);
 
 }
+
+// function infoHandler(document){
+
+//     switch(document.type){
+        
+//         case "DOCS":
+            
+//     }
+// }
+
+const db = firebase.firestore();
+docsInit(db);
 
 chatBox.addEventListener("submit", userMessageSubmit);
 
