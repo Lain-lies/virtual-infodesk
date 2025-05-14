@@ -54,4 +54,7 @@ function UIrenderResponseEmulator(){
     main.chatWindow.appendChild(messageBox);
 }
 
+function renderMessage(){
+
+}
 export {UIchatWindowInit, UIrenderUserMessageBox, UIrenderResponseEmulator}

@@ -5,6 +5,7 @@ import { docsInit } from './docsHandler.js';
 import {UIchatWindowInit, UIrenderUserMessageBox, UIrenderResponseEmulator} from './uiHandler.js'
 
 const chatBox = document.querySelector("form");
+
 const firebaseApp = firebase.initializeApp({
   apiKey: "AIzaSyDmj85RCWEhIO3SzMOePxFs8msNzjZzXOI",
   authDomain: "virtual-desk-be.firebaseapp.com",
@@ -14,6 +15,7 @@ const firebaseApp = firebase.initializeApp({
   appId: "1:988507804357:web:3fa980dbf7408465e7d6ac",
   measurementId: "G-NH38PNG3VV"
 });
+
 async function getIntent(message){
 
     try{
@@ -24,8 +26,8 @@ async function getIntent(message){
             body: JSON.stringify({
                 query_input: {
                     text: {
-                    text: message,
-                    language_code: "en-US"
+                        text: message,
+                        language_code: "en-US"
                     }
                 }
             }),
@@ -59,6 +61,7 @@ function infoTypeParser(raw){
     }  
 
 }
+
 async function userMessageSubmit(event){
     
     event.preventDefault();
@@ -83,10 +86,10 @@ async function userMessageSubmit(event){
 //     }
 // }
 
-const db = firebase.firestore();
-docsInit(db);
+// const db = firebase.firestore();
+// docsInit(db);
 
-chatBox.addEventListener("submit", userMessageSubmit);
+// chatBox.addEventListener("submit", userMessageSubmit);
 
 
 
