@@ -1,11 +1,16 @@
-
+const local = {}
 
 async function docsInit(db){
-    const collectionRef = db.collection("DOCS").doc("getSummaryOfGrades");
+    local.dbCollection = db.collection("DOCS");
+}
+
+async function docsGet(documentName){
+    const collectionReference = local.dbCollection.doc(documentName);
     try{
-        const snapshot = await collectionRef.get();
-        if(snapshot.exists){
-            const data = snapshot.data();
+
+        const documentSnapshot = await collectionReference.get();
+        if(documentSnapshot.exists){
+            const data = documentSnapshot.data();
             console.log(data);
         }
         
@@ -14,5 +19,4 @@ async function docsInit(db){
         console.log(error);
     }
 }
-
-export {docsInit}
+export {docsInit, docsGet}

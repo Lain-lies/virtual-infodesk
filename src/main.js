@@ -1,7 +1,7 @@
 import firebase from 'firebase/compat/app';
 import 'firebase/compat/firestore';
 import './main.css';
-import { docsInit } from './docsHandler.js';
+import { docsInit, docsGet } from './docsHandler.js';
 import {UIchatWindowInit, UIrenderUserMessageBox, UIrenderResponseEmulator} from './uiHandler.js'
 
 const chatBox = document.querySelector("form");
@@ -55,9 +55,9 @@ function infoTypeParser(raw){
         type += temp;
     }
     return {
-        docType: type,
-        docName: intent.slice(i+1),
-        docMeta: Object.values(param),
+        type: type,
+        name: intent.slice(i+1),
+        meta: Object.values(param),
     }  
 
 }
@@ -72,24 +72,28 @@ async function userMessageSubmit(event){
     UIrenderResponseEmulator();
     const rawData = await getIntent(message);
     console.log(rawData);
-    const document = infoTypeParser(rawData);
-    console.log(doc);
-
+    const documentObject = infoTypeParser(rawData);
+    infoHandler(documentObject);
 }
 
-// function infoHandler(document){
+function infoHandler(documentObject){
 
-//     switch(document.type){
+    switch(documentObject.type){
         
-//         case "DOCS":
+        case "DOCS":
+            docsGet(documentObject.name);
+            break;
+
+        default:
+            return null;
             
-//     }
-// }
+    }
+}
 
-// const db = firebase.firestore();
-// docsInit(db);
+const db = firebase.firestore();
+docsInit(db);
 
-// chatBox.addEventListener("submit", userMessageSubmit);
+chatBox.addEventListener("submit", userMessageSubmit);
 
 
 
