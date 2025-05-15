@@ -33,10 +33,7 @@ function UIrenderUserMessageBox(message){
     main.chatWindow.appendChild(messageBox);
 
 }
-
-function renderListTypeMessage(){
     
-}
 function renderMessageContentWithParameter(responseObject, parent){}
 
 function renderMessageContentWithoutParameter(responseObject, parent){

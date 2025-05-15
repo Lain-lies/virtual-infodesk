@@ -30,8 +30,8 @@ const testResponse = {
     "Kindly wait for the response email, typically it takes 2-3 business days. The email will have your appointment date where you can claim your Summary of Grades.",
     "After you receive your appointment date prepare a printed copy of the receipt and claim it on ICCT Main \nCampus at Window 15."
   ],
-  "location": "Window 15",
-  "requirements": ""
+  "location": ["Window 15"],
+  "requirements": [],
 }
 const chatBox = document.querySelector("form");
 
@@ -70,6 +70,7 @@ async function getIntent(message){
     }
     
 }
+
 function infoTypeParser(raw){
     
     const intent = raw.intent.displayName;
