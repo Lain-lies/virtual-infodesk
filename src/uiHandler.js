@@ -5,7 +5,6 @@ const main = {
     chatWindow: document.querySelector("#chat-window"),
     defaultGreeting: document.querySelector("#default-greeting"),
     conversationStart: false,
-
 }
 
 function UIchatWindowInit(){
@@ -35,26 +34,69 @@ function UIrenderUserMessageBox(message){
 
 }
 
+function renderListTypeMessage(){
+    
+}
+function renderMessageContentWithParameter(responseObject, parent){}
 
-function UIrenderResponseEmulator(){
+function renderMessageContentWithoutParameter(responseObject, parent){
+    const children = [];
+    const responseObj = responseObject;
+    delete responseObj.meta; 
+
+    const contentName = Object.getOwnPropertyNames(responseObj);
+    for(let i = 0; i < contentName.length; i++)
+        contentName[i] = contentName[i].toUpperCase();
+
+    const content = Object.values(responseObj);
+    
+    console.log(content[3]);
+
+    for(let i = 0; i < content.length; i++){
+        const message = document.createElement("div");
+        const section = document.createElement("h3");
+        const list = document.createElement("ul");
+        
+        section.textContent = contentName[i];  
+
+        for(let j = 0; j < content[i].length; j++){
+            
+            const listItem = document.createElement("li");
+            listItem.textContent = content[i][j];
+            list.appendChild(listItem);
+
+        }
+
+        message.appendChild(section);
+        message.appendChild(list);
+
+        children.push(message);
+            
+    }
+
+    return children;
+
+}
+function UIrenderResponse(responseObject){
+
     const messageBox = document.createElement("div");
     const avatarContainer = document.createElement("div");
     const img = document.createElement("img");
-    const messageContainer = document.createElement("p");
+    const messageContainer = document.createElement("div");
 
     messageBox.classList.add("response-message-box");
     avatarContainer.classList.add("avatar-container");
     img.src = botAvatar;
     messageContainer.classList.add("message-container");
-    messageContainer.textContent = "This is a sample response from dialogflow. This is strictly for testing only.";
 
+    const messageContent = responseObject.meta.size >= 1 ? renderMessageContentWithParameter(responseObject, messageContainer) : renderMessageContentWithoutParameter(responseObject, messageContainer);
+
+    avatarContainer.appendChild(img);
+    messageContent.forEach(content => messageContainer.appendChild(content));
     messageBox.appendChild(avatarContainer);
-    avatarContainer.appendChild(img)
     messageBox.appendChild(messageContainer);
     main.chatWindow.appendChild(messageBox);
 }
 
-function renderMessage(){
 
-}
-export {UIchatWindowInit, UIrenderUserMessageBox, UIrenderResponseEmulator}
+export {UIchatWindowInit, UIrenderUserMessageBox, UIrenderResponse}
