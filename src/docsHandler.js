@@ -11,7 +11,6 @@ async function docsGet(documentName){
         const documentSnapshot = await collectionReference.get();
         if(documentSnapshot.exists){
             const data = documentSnapshot.data();
-            console.log(data);
             return data;
         }
         

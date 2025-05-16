@@ -119,3 +119,8 @@ li{
 .message{
     padding: 1rem;
 }
+
+.message-container button{
+    width: 100%;
+}
+

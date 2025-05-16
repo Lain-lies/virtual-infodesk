@@ -1,4 +1,4 @@
-import botAvatar from './imgs/AiCCT.svg';
+    import botAvatar from './imgs/AiCCT.svg';
 import userAvatar from './imgs/user.svg';
 
 const main = {
@@ -34,9 +34,30 @@ function UIrenderUserMessageBox(message){
 
 }
     
-function renderMessageContentWithParameter(responseObject, parent){}
+export function renderMessageContentWithParameter(responseObject){
+    const responseObj = responseObject
+    const meta = responseObj.meta;
+    delete responseObj.meta;
 
-function renderMessageContentWithoutParameter(responseObject, parent){
+    const metaResponseObject = {};
+    meta.forEach(property => {
+        metaResponseObject[property] = responseObj[property];
+        if(metaResponseObject[property] === undefined)
+            metaResponseObject[property] = ["Information Unavailable or Inapplicable"];
+        
+        return null;
+    });
+
+    return metaResponseObject;
+    //compare meta to responseObj -- done
+    //then create meta obj array  = [{name: "procedures", exist: true}]; -- done
+    //render existing meta -- done
+    //rest of properties use renderMessageContentWithoutParameter();
+    //add hide button
+    // add event listener
+}
+
+function renderMessageContentWithoutParameter(responseObject){
     const children = [];
     const responseObj = responseObject;
     delete responseObj.meta; 
@@ -73,7 +94,9 @@ function renderMessageContentWithoutParameter(responseObject, parent){
     return children;
 
 }
+
 function UIrenderResponse(responseObject){
+
 
     const messageBox = document.createElement("div");
     const avatarContainer = document.createElement("div");
@@ -85,10 +108,41 @@ function UIrenderResponse(responseObject){
     img.src = botAvatar;
     messageContainer.classList.add("message-container");
 
-    const messageContent = responseObject.meta.size >= 1 ? renderMessageContentWithParameter(responseObject, messageContainer) : renderMessageContentWithoutParameter(responseObject, messageContainer);
+    
+    let messageContent = null;
+    if(responseObject.meta.length === 0){
+        messageContent =  renderMessageContentWithoutParameter(responseObject);
+        messageContent.forEach(content => messageContainer.appendChild(content));
+
+
+    }else{
+
+        messageContent = renderMessageContentWithParameter(responseObject); // returned an object
+        const messageContentNodes =  renderMessageContentWithoutParameter(messageContent);
+        messageContentNodes.forEach(content => messageContainer.appendChild(content));
+        const shownReponse = Object.getOwnPropertyNames(messageContent);
+        const temp = Object.getOwnPropertyNames(responseObject);
+        const hiddenResponse = temp.filter(property => !shownReponse.includes(property));
+
+        const hiddenReponseObject = {};
+        hiddenResponse.forEach(property => {
+            hiddenReponseObject[property] = responseObject[property];
+            return null;
+        });
+        const shownResponseNodes = renderMessageContentWithoutParameter(hiddenReponseObject);
+
+        const showButton = document.createElement("button");
+        showButton.textContent = "Click for Full Information";
+        messageContainer.appendChild(showButton); 
+
+        showButton.addEventListener("click", e => {
+            shownResponseNodes.forEach(element => messageContainer.appendChild(element));
+            messageContainer.removeChild(e.target);
+        });
+    
+    }
 
     avatarContainer.appendChild(img);
-    messageContent.forEach(content => messageContainer.appendChild(content));
     messageBox.appendChild(avatarContainer);
     messageBox.appendChild(messageContainer);
     main.chatWindow.appendChild(messageBox);
