@@ -42,18 +42,18 @@ function renderMessageContentWithoutParameter(responseObject, parent){
     delete responseObj.meta; 
 
     const contentName = Object.getOwnPropertyNames(responseObj);
+
     for(let i = 0; i < contentName.length; i++)
         contentName[i] = contentName[i].toUpperCase();
 
     const content = Object.values(responseObj);
     
-    console.log(content[3]);
-
     for(let i = 0; i < content.length; i++){
+    
         const message = document.createElement("div");
         const section = document.createElement("h3");
         const list = document.createElement("ul");
-        
+
         section.textContent = contentName[i];  
 
         for(let j = 0; j < content[i].length; j++){
@@ -66,11 +66,10 @@ function renderMessageContentWithoutParameter(responseObject, parent){
 
         message.appendChild(section);
         message.appendChild(list);
-
         children.push(message);
             
     }
-
+    children.forEach(child => child.classList.add("message"));
     return children;
 
 }
@@ -94,6 +93,5 @@ function UIrenderResponse(responseObject){
     messageBox.appendChild(messageContainer);
     main.chatWindow.appendChild(messageBox);
 }
-
 
 export {UIchatWindowInit, UIrenderUserMessageBox, UIrenderResponse}
