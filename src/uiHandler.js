@@ -22,7 +22,7 @@ function UIrenderUserMessageBox(message) {
   const messageContainer = document.createElement("p");
 
   messageBox.classList.add("user-message-box");
-  messageContainer.classList.add("message-container");
+  messageContainer.classList.add("user-message-container");
   messageContainer.textContent = message;
   avatarContainer.classList.add("avatar-container");
   img.src = userAvatar;
@@ -58,7 +58,7 @@ export function modifyResponseObject(responseObject) {
   // add event listener
 }
 
-function renderMessageContent(responseObject) {
+function renderMessageContent(responseObject, parent) {
   const children = [];
   const responseObj = responseObject;
   delete responseObj.meta;
@@ -87,8 +87,41 @@ function renderMessageContent(responseObject) {
     message.appendChild(list);
     children.push(message);
   }
-  children.forEach((child) => child.classList.add("message"));
-  return children;
+  children.forEach((child) => {
+    child.classList.add("message");
+    parent.appendChild(child);
+  });
+}
+
+function renderSpecificMessageContent(responseObject, parent) {
+  const modifiedResponseObject = modifyResponseObject(responseObject);
+  renderMessageContent(modifiedResponseObject, parent);
+
+  const shownMessageContentNames = Object.getOwnPropertyNames(
+    modifiedResponseObject,
+  );
+
+  const responseObjectPropertyNames =
+    Object.getOwnPropertyNames(responseObject);
+
+  const unshownMessageContentNames = responseObjectPropertyNames.filter(
+    (name) => !shownMessageContentNames.includes(name),
+  );
+
+  const unshownResponseObject = {};
+
+  unshownMessageContentNames.forEach(
+    (name) => (unshownResponseObject[name] = responseObject[name]),
+  );
+
+  const showButton = document.createElement("button");
+  showButton.textContent = "Click to Reveal All Related Information";
+  parent.appendChild(showButton);
+
+  showButton.addEventListener("click", (e) => {
+    renderMessageContent(unshownResponseObject, parent);
+    parent.removeChild(e.target);
+  });
 }
 
 function UIrenderResponse(responseObject) {
@@ -100,47 +133,11 @@ function UIrenderResponse(responseObject) {
   messageBox.classList.add("response-message-box");
   avatarContainer.classList.add("avatar-container");
   img.src = botAvatar;
-  messageContainer.classList.add("message-container");
+  messageContainer.classList.add("response-message-container");
 
-  let messageContent = null;
-  if (responseObject.meta.length === 0) {
-    messageContent = renderMessageContent(responseObject);
-    messageContent.forEach((content) => messageContainer.appendChild(content));
-  } else {
-    const modifiedResponseObject = modifyResponseObject(responseObject);
-    const messageContent = renderMessageContent(modifiedResponseObject);
-    messageContent.forEach((content) => messageContainer.appendChild(content));
-
-    const shownMessageContentNames = Object.getOwnPropertyNames(
-      modifiedResponseObject,
-    );
-    const responseObjectPropertyNames =
-      Object.getOwnPropertyNames(responseObject);
-
-    const unshownMessageContentNames = responseObjectPropertyNames.filter(
-      (name) => !shownMessageContentNames.includes(name),
-    );
-
-    const unshownResponseObject = {};
-
-    unshownMessageContentNames.forEach(
-      (name) => (unshownResponseObject[name] = responseObject[name]),
-    );
-
-    const unshownMessageContent = renderMessageContent(unshownResponseObject);
-
-    const showButton = document.createElement("button");
-    showButton.textContent = "Click to Reveal All Related Information";
-    messageContainer.appendChild(showButton);
-
-    showButton.addEventListener("click", (e) => {
-      unshownMessageContent.forEach((element) =>
-        messageContainer.appendChild(element),
-      );
-
-      messageContainer.removeChild(e.target);
-    });
-  }
+  responseObject.meta.length === 0
+    ? renderMessageContent(responseObject, messageContainer)
+    : renderSpecificMessageContent(responseObject, messageContainer);
 
   avatarContainer.appendChild(img);
   messageBox.appendChild(avatarContainer);
