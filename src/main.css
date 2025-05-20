@@ -147,3 +147,18 @@ li {
 .response-message-container > button {
   width: 100%;
 }
+
+@keyframes spin {
+  from {
+    transform: rotate(0turn);
+  }
+  to {
+    transform: rotate(1turn);
+  }
+}
+.spinner {
+  
+  animation: spin 1000ms;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}

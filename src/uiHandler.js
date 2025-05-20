@@ -1,5 +1,6 @@
 import botAvatar from "./imgs/AiCCT.svg";
 import userAvatar from "./imgs/user.svg";
+import spinnerImage from "./imgs/spinner.svg";
 
 const main = {
   chatWindow: document.querySelector("#chat-window"),
@@ -13,8 +14,22 @@ function UIchatWindowInit() {
   main.chatWindow.style.paddingBottom = "50px";
   main.chatWindow.style.minHeight = "200px";
   main.conversationStart = true;
+  main.loadingAnimation = createLoadingAnimation();
 }
 
+function createLoadingAnimation() {
+  const message = document.createElement("div");
+  message.classList.add("message");
+
+  const spinner = document.createElement("img");
+  spinner.classList.add("spinner");
+  spinner.alt = "Loading...";
+  spinner.src = spinnerImage;
+
+  message.appendChild(spinner);
+
+  return message;
+}
 function UIrenderUserMessageBox(message) {
   const messageBox = document.createElement("div");
   const avatarContainer = document.createElement("div");
@@ -56,12 +71,11 @@ function renderMessageContent(responseObject, parent) {
   const parentLocal = parent;
   const responseObj = responseObject;
   delete responseObj.meta;
-  
+
   let compiled = "";
   const content = Object.values(responseObj);
 
   for (let i = 0; i < content.length; i++) {
-
     compiled += content[i];
   }
 
@@ -72,8 +86,11 @@ function renderSpecificMessageContent(responseObject, parent) {
   const modifiedResponseObject = modifyResponseObject(responseObject);
   renderMessageContent(modifiedResponseObject, parent);
 
-  const shownMessageContentNames = Object.getOwnPropertyNames(modifiedResponseObject);
-  const responseObjectPropertyNames = Object.getOwnPropertyNames(responseObject);
+  const shownMessageContentNames = Object.getOwnPropertyNames(
+    modifiedResponseObject,
+  );
+  const responseObjectPropertyNames =
+    Object.getOwnPropertyNames(responseObject);
 
   const unshownMessageContentNames = responseObjectPropertyNames.filter(
     (name) => !shownMessageContentNames.includes(name),
@@ -81,7 +98,7 @@ function renderSpecificMessageContent(responseObject, parent) {
 
   const unshownResponseObject = {};
 
-  unshownMessageContentNames.forEach(name => {
+  unshownMessageContentNames.forEach((name) => {
     unshownResponseObject[name] = responseObject[name];
     return null;
   });
@@ -95,10 +112,15 @@ function renderSpecificMessageContent(responseObject, parent) {
     parent.removeChild(e.target);
     renderMessageContent(unshownResponseObject, parent);
   });
-
 }
 
-function UIrenderResponse(responseObject) {
+function UIrenderResponseMessageContent(responseObject, parent) {
+  if (responseObject.meta.length === 0)
+    renderMessageContent(responseObject, messageContainer);
+  else renderSpecificMessageContent(responseObject, messageContainer);
+}
+
+function UIrenderResponseMessageBox(responseObject) {
   const messageBox = document.createElement("div");
   const avatarContainer = document.createElement("div");
   const img = document.createElement("img");
@@ -109,15 +131,22 @@ function UIrenderResponse(responseObject) {
   img.src = botAvatar;
   messageContainer.classList.add("response-message-container");
 
-  if(responseObject.meta.length === 0)
-    renderMessageContent(responseObject, messageContainer);
-  else
-    renderSpecificMessageContent(responseObject, messageContainer);
-
+  messageContainer.appendChild(main.loadingAnimation);
   avatarContainer.appendChild(img);
   messageBox.appendChild(avatarContainer);
   messageBox.appendChild(messageContainer);
   main.chatWindow.appendChild(messageBox);
+
+  return messageContainer;
 }
 
-export { UIchatWindowInit, UIrenderUserMessageBox, UIrenderResponse };
+function removeLoadingAnimation(parent) {
+  parent.removeChild(main.loadingAnimation);
+}
+
+export {
+  UIchatWindowInit,
+  UIrenderUserMessageBox,
+  UIrenderResponseMessageBox,
+  UIrenderResponseMessageContent,
+};
