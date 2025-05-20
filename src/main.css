@@ -2,73 +2,42 @@
 *::before,
 *::after {
   box-sizing: border-box;
-  list-style-type: none;
 }
-
 * {
   margin: 0;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
-
 @media (prefers-reduced-motion: no-preference) {
   html {
     interpolate-size: allow-keywords;
   }
 }
-
 body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
-
-img,
-picture,
-video,
-canvas,
-svg {
+img, picture, video, canvas, svg {
   display: block;
   max-width: 100%;
 }
-
-input,
-button,
-textarea,
-select {
+input, button, textarea select {
   font: inherit;
 }
-
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+p,h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
 }
-
 p {
   text-wrap: pretty;
 }
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
-
-#root,
-#__next {
+#root, #__next {
   isolation: isolate;
 }
-
 #default-greeting {
   text-align: center;
 }
-
 #chat-window {
   min-width: 300px;
   border-radius: 0.5rem;
@@ -77,6 +46,7 @@ h6 {
   flex-direction: column;
   justify-content: center;
 }
+
 
 .user-message-box {
   padding: 1rem;
@@ -117,7 +87,7 @@ h6 {
   font-size: 1.5rem;
   background-color: #73c2fb;
   border-radius: 1rem;
-  flex-grow: 1;
+  /* flex-grow: 1; */
 }
 
 input {
@@ -161,4 +131,26 @@ li {
   animation: spin 1000ms;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
+}
+
+
+h3 ~ *{
+  margin-left: 1rem;
+} 
+
+.message > :nth-child(2){
+  margin-top: 1rem;
+}
+
+h3 ~ p{
+  margin-bottom: 2rem;
+}
+
+h4 ~ p{
+  margin-left: 2rem;
+  margin-bottom: 2rem;
+}
+
+ul{
+  margin-bottom: 1rem;;
 }

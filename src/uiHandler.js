@@ -8,15 +8,6 @@ const main = {
   conversationStart: false,
 };
 
-function UIchatWindowInit() {
-  if (main.conversationStart) return;
-  main.chatWindow.removeChild(main.defaultGreeting);
-  main.chatWindow.style.paddingBottom = "50px";
-  main.chatWindow.style.minHeight = "200px";
-  main.conversationStart = true;
-  main.loadingAnimation = createLoadingAnimation();
-}
-
 function createLoadingAnimation() {
   const message = document.createElement("div");
   message.classList.add("message");
@@ -30,6 +21,16 @@ function createLoadingAnimation() {
 
   return message;
 }
+
+function UIchatWindowInit() {
+  if (main.conversationStart) return;
+  main.chatWindow.removeChild(main.defaultGreeting);
+  main.chatWindow.style.paddingBottom = "50px";
+  main.chatWindow.style.minHeight = "200px";
+  main.conversationStart = true;
+  main.loadingAnimation = createLoadingAnimation();
+}
+
 function UIrenderUserMessageBox(message) {
   const messageBox = document.createElement("div");
   const avatarContainer = document.createElement("div");
@@ -67,8 +68,7 @@ export function modifyResponseObject(responseObject) {
   return metaResponseObject;
 }
 
-function renderMessageContent(responseObject, parent) {
-  const parentLocal = parent;
+function renderMessageContent(responseObject) {
   const responseObj = responseObject;
   delete responseObj.meta;
 
@@ -79,12 +79,12 @@ function renderMessageContent(responseObject, parent) {
     compiled += content[i];
   }
 
-  parentLocal.innerHTML += compiled;
+  main.currentMessageContainer.innerHTML += compiled;
 }
 
-function renderSpecificMessageContent(responseObject, parent) {
+function renderSpecificMessageContent(responseObject) {
   const modifiedResponseObject = modifyResponseObject(responseObject);
-  renderMessageContent(modifiedResponseObject, parent);
+  renderMessageContent(modifiedResponseObject);
 
   const shownMessageContentNames = Object.getOwnPropertyNames(
     modifiedResponseObject,
@@ -105,22 +105,22 @@ function renderSpecificMessageContent(responseObject, parent) {
 
   const showButton = document.createElement("button");
   showButton.textContent = "Click to Reveal All Related Information";
-  parent.appendChild(showButton);
+  main.currentMessageContainer.appendChild(showButton);
 
   showButton.addEventListener("click", (e) => {
     /* FIX THIS PART OF THE CODE LATER THIS IS HACKY AND IT WORKS BUT UNSTABLE MAKE SURE TO OPTIMIZE LATER */
-    parent.removeChild(e.target);
-    renderMessageContent(unshownResponseObject, parent);
+    main.currentMessageContainer.removeChild(e.target);
+    renderMessageContent(unshownResponseObject);
   });
 }
 
-function UIrenderResponseMessageContent(responseObject, parent) {
+function UIrenderResponseMessageContent(responseObject) {
   if (responseObject.meta.length === 0)
-    renderMessageContent(responseObject, messageContainer);
-  else renderSpecificMessageContent(responseObject, messageContainer);
+    renderMessageContent(responseObject);
+  else renderSpecificMessageContent(responseObject);
 }
 
-function UIrenderResponseMessageBox(responseObject) {
+function UIrenderResponseMessageBox() {
   const messageBox = document.createElement("div");
   const avatarContainer = document.createElement("div");
   const img = document.createElement("img");
@@ -137,16 +137,24 @@ function UIrenderResponseMessageBox(responseObject) {
   messageBox.appendChild(messageContainer);
   main.chatWindow.appendChild(messageBox);
 
-  return messageContainer;
+  main.currentMessageContainer = messageContainer;
 }
 
-function removeLoadingAnimation(parent) {
-  parent.removeChild(main.loadingAnimation);
+function UIstartLoadingAnimation(){
+
+  main.currentMessageContainer.appendChild(main.loadingAnimation);
+
+}
+
+function UIremoveLoadingAnimation() {
+  main.currentMessageContainer.removeChild(main.loadingAnimation);
 }
 
 export {
   UIchatWindowInit,
   UIrenderUserMessageBox,
   UIrenderResponseMessageBox,
+  UIstartLoadingAnimation,
   UIrenderResponseMessageContent,
+  UIremoveLoadingAnimation,
 };

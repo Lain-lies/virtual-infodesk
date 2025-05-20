@@ -7,7 +7,7 @@ const PORT = 3000;
 
 app.use(cors());
 app.use(express.json());
-const token = "ya29.a0AW4XtxizHR6etNMTXhnt-bXix7bimDFAMk1tbKgt5ibx0T3j5u88CTVNWyXmlVa5E45J4FzjsW7CcYaGLF5wI915lZFnYyyOqDHEaLOMATbrOzDd4y5Y_5OOWiMJh69lrcSkw-wh21ZDlOHPVJ381sN1W1jjMl8_4JXTPDsrsvqbtlAPaCgYKAQsSARcSFQHGX2Min24L1RzecZYeCmKaewyF0Q0183";
+const token = "ya29.a0AW4XtxgRWKRCa825g8OA5ETp-CIwe3sOePr5j1Z4p8utNwJPIf1vhRXXniXD3k-UW7VhJvmlGogiDycOctfRbZi5WLfyNXThKfHcqqhNtKRS_zMP13ZZXADc2Bpf-IWq-qnrhd4enS_RUUzdEerVXjDbfysAgo9SM2O1k5J8kgUxJErwaCgYKAe0SARcSFQHGX2MiSLBzYgE-qPksyHxNUUzhow0183";
 
 app.post("/dialogflow", async (req, res) => {
   const dialogflowUrl = `https://dialogflow.googleapis.com/v2/projects/virtual-desk-virh/agent/sessions/123456789:detectIntent`;
@@ -21,6 +21,7 @@ app.post("/dialogflow", async (req, res) => {
         },
     });
 
+    console.log(response.data);
     res.json(response.data);
   } catch (error) {
     console.error("Error calling Dialogflow:", error.message);
