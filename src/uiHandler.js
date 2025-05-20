@@ -50,59 +50,30 @@ export function modifyResponseObject(responseObject) {
   });
 
   return metaResponseObject;
-  //compare meta to responseObj -- done
-  //then create meta obj array  = [{name: "procedures", exist: true}]; -- done
-  //render existing meta -- done
-  //rest of properties use renderMessageContent();
-  //add hide button
-  // add event listener
 }
 
 function renderMessageContent(responseObject, parent) {
-  const children = [];
+  const parentLocal = parent;
   const responseObj = responseObject;
   delete responseObj.meta;
-
-  const contentName = Object.getOwnPropertyNames(responseObj);
-
-  for (let i = 0; i < contentName.length; i++)
-    contentName[i] = contentName[i].toUpperCase();
-
+  
+  let compiled = "";
   const content = Object.values(responseObj);
 
   for (let i = 0; i < content.length; i++) {
-    const message = document.createElement("div");
-    const section = document.createElement("h3");
-    const list = document.createElement("ul");
 
-    section.textContent = contentName[i];
-
-    for (let j = 0; j < content[i].length; j++) {
-      const listItem = document.createElement("li");
-      listItem.textContent = content[i][j];
-      list.appendChild(listItem);
-    }
-
-    message.appendChild(section);
-    message.appendChild(list);
-    children.push(message);
+    compiled += content[i];
   }
-  children.forEach((child) => {
-    child.classList.add("message");
-    parent.appendChild(child);
-  });
+
+  parentLocal.innerHTML += compiled;
 }
 
 function renderSpecificMessageContent(responseObject, parent) {
   const modifiedResponseObject = modifyResponseObject(responseObject);
   renderMessageContent(modifiedResponseObject, parent);
 
-  const shownMessageContentNames = Object.getOwnPropertyNames(
-    modifiedResponseObject,
-  );
-
-  const responseObjectPropertyNames =
-    Object.getOwnPropertyNames(responseObject);
+  const shownMessageContentNames = Object.getOwnPropertyNames(modifiedResponseObject);
+  const responseObjectPropertyNames = Object.getOwnPropertyNames(responseObject);
 
   const unshownMessageContentNames = responseObjectPropertyNames.filter(
     (name) => !shownMessageContentNames.includes(name),
@@ -110,18 +81,21 @@ function renderSpecificMessageContent(responseObject, parent) {
 
   const unshownResponseObject = {};
 
-  unshownMessageContentNames.forEach(
-    (name) => (unshownResponseObject[name] = responseObject[name]),
-  );
+  unshownMessageContentNames.forEach(name => {
+    unshownResponseObject[name] = responseObject[name];
+    return null;
+  });
 
   const showButton = document.createElement("button");
   showButton.textContent = "Click to Reveal All Related Information";
   parent.appendChild(showButton);
 
   showButton.addEventListener("click", (e) => {
-    renderMessageContent(unshownResponseObject, parent);
+    /* FIX THIS PART OF THE CODE LATER THIS IS HACKY AND IT WORKS BUT UNSTABLE MAKE SURE TO OPTIMIZE LATER */
     parent.removeChild(e.target);
+    renderMessageContent(unshownResponseObject, parent);
   });
+
 }
 
 function UIrenderResponse(responseObject) {
@@ -135,9 +109,10 @@ function UIrenderResponse(responseObject) {
   img.src = botAvatar;
   messageContainer.classList.add("response-message-container");
 
-  responseObject.meta.length === 0
-    ? renderMessageContent(responseObject, messageContainer)
-    : renderSpecificMessageContent(responseObject, messageContainer);
+  if(responseObject.meta.length === 0)
+    renderMessageContent(responseObject, messageContainer);
+  else
+    renderSpecificMessageContent(responseObject, messageContainer);
 
   avatarContainer.appendChild(img);
   messageBox.appendChild(avatarContainer);

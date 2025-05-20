@@ -1,7 +1,7 @@
 import firebase from 'firebase/compat/app';
 import 'firebase/compat/firestore';
 import './main.css';
-import { docsInit, docsGet } from './docsHandler.js';
+import { docsInit, docsGet, inqrGet } from './docsHandler.js';
 import {UIchatWindowInit, UIrenderUserMessageBox, UIrenderResponse, renderMessageContentWithParameter} from './uiHandler.js'
 
 const testResponse = {
@@ -131,8 +131,6 @@ function infoTypeParser(raw){
         name: intent.slice(i+1), //removes identifier from name ex. DOCS_name -> name
         meta: parameters[0],
     }  
-
-
 }
 async function infoHandler(intentData){
 
@@ -140,6 +138,12 @@ async function infoHandler(intentData){
         
         case "DOCS":{
             const documentObject = await docsGet(intentData.name);
+            documentObject.meta = intentData.meta;
+            return documentObject;
+        }
+
+        case "INQR":{
+            const documentObject = await inqrGet(intentData.name);
             documentObject.meta = intentData.meta;
             return documentObject;
         }
@@ -159,13 +163,11 @@ async function userMessageSubmit(event){
     UIrenderUserMessageBox(message)
     const intent = await getIntent(message);
     const intentData = infoTypeParser(intent);
+    console.log(intentData);
     const documentObject = await infoHandler(intentData);
     UIrenderResponse(documentObject);
 }
 
-
 const db = firebase.firestore();
 docsInit(db);
-UIrenderResponse(testResponse);
 chatBox.addEventListener("submit", userMessageSubmit);
-
