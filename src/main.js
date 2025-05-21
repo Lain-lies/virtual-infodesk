@@ -62,6 +62,7 @@ function infoTypeParser(raw) {
     meta: parameters[0],
   };
 }
+
 async function infoHandler(intentData) {
   switch (intentData.type) {
     case "DOCS": {
@@ -85,14 +86,15 @@ async function userMessageSubmit(event) {
   event.preventDefault();
   const messageData = new FormData(chatBox);
   const message = [...messageData.values()][0];
+
   UIchatWindowInit();
   UIrenderUserMessageBox(message);
   UIrenderResponseMessageBox();
   UIstartLoadingAnimation();
+
   try{
     const intent = await getIntent(message);
     const intentData = infoTypeParser(intent);
-    console.log(intentData);
     const documentObject = await infoHandler(intentData);
     UIremoveLoadingAnimation();
     UIrenderResponseMessageContent(documentObject);
@@ -101,7 +103,6 @@ async function userMessageSubmit(event) {
     UIremoveLoadingAnimation();
     UIrenderErrorMessage();
   }
-
 }
 
 const db = firebase.firestore();

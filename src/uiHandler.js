@@ -143,9 +143,9 @@ function renderSpecificMessageContent(responseObject) {
   });
   
   console.log(unshownResponseObject);
-  
-  // if(Object.keys(unshownResponseObject).length === 0) // check if unshown is empty if true dont render button
-  //   return;
+
+  if(Object.keys(unshownResponseObject).length === 0) // check if unshown is empty if true dont render button
+    return;
 
   const showButton = document.createElement("button");
   showButton.textContent = "Click to Reveal All Related Information";
@@ -159,8 +159,11 @@ function renderSpecificMessageContent(responseObject) {
 }
 
 function UIrenderResponseMessageContent(responseObject) {
-  if (responseObject.meta.length === 0)
+  if (responseObject.meta === undefined){
     renderMessageContent(responseObject);
+    console.log("this");
+
+  }
   else renderSpecificMessageContent(responseObject);
 }
 
@@ -193,8 +196,6 @@ function UIstartLoadingAnimation(){
 function UIremoveLoadingAnimation() {
   main.currentMessageContainer.removeChild(main.loadingAnimation);
 }
-
-
 
 export {
   UIchatWindowInit,
