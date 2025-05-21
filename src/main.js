@@ -11,6 +11,8 @@ import {
   UIrenderErrorMessage,
   UIrenderResponseMessageContent,
   UIremoveLoadingAnimation,
+  UIdisableInput,
+  UIenableInput,
 } from "./uiHandler.js";
 
 const chatBox = document.querySelector("form");
@@ -89,20 +91,22 @@ async function userMessageSubmit(event) {
 
   UIchatWindowInit();
   UIrenderUserMessageBox(message);
+  UIdisableInput();
   UIrenderResponseMessageBox();
   UIstartLoadingAnimation();
 
-  try{
+  try {
     const intent = await getIntent(message);
     const intentData = infoTypeParser(intent);
     const documentObject = await infoHandler(intentData);
     UIremoveLoadingAnimation();
     UIrenderResponseMessageContent(documentObject);
-  }
-  catch(error){
+  } catch (error) {
     UIremoveLoadingAnimation();
     UIrenderErrorMessage();
   }
+
+  UIenableInput();
 }
 
 const db = firebase.firestore();
