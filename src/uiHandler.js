@@ -141,6 +141,11 @@ function renderSpecificMessageContent(responseObject) {
     unshownResponseObject[name] = responseObject[name];
     return null;
   });
+  
+  console.log(unshownResponseObject);
+  
+  // if(Object.keys(unshownResponseObject).length === 0) // check if unshown is empty if true dont render button
+  //   return;
 
   const showButton = document.createElement("button");
   showButton.textContent = "Click to Reveal All Related Information";
@@ -188,6 +193,8 @@ function UIstartLoadingAnimation(){
 function UIremoveLoadingAnimation() {
   main.currentMessageContainer.removeChild(main.loadingAnimation);
 }
+
+
 
 export {
   UIchatWindowInit,
