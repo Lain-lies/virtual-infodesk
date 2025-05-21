@@ -8,6 +8,7 @@ import {
   UIrenderUserMessageBox,
   UIrenderResponseMessageBox,
   UIstartLoadingAnimation,
+  UIrenderErrorMessage,
   UIrenderResponseMessageContent,
   UIremoveLoadingAnimation,
 } from "./uiHandler.js";
@@ -88,12 +89,19 @@ async function userMessageSubmit(event) {
   UIrenderUserMessageBox(message);
   UIrenderResponseMessageBox();
   UIstartLoadingAnimation();
-  const intent = await getIntent(message);
-  const intentData = infoTypeParser(intent);
-  console.log(intentData);
-  const documentObject = await infoHandler(intentData);
-  UIremoveLoadingAnimation();
-  UIrenderResponseMessageContent(documentObject);
+  try{
+    const intent = await getIntent(message);
+    const intentData = infoTypeParser(intent);
+    console.log(intentData);
+    const documentObject = await infoHandler(intentData);
+    UIremoveLoadingAnimation();
+    UIrenderResponseMessageContent(documentObject);
+  }
+  catch(error){
+    UIremoveLoadingAnimation();
+    UIrenderErrorMessage();
+  }
+
 }
 
 const db = firebase.firestore();

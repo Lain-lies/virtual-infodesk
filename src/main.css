@@ -133,24 +133,6 @@ li {
   animation-iteration-count: infinite;
 }
 
-
-h3 ~ *{
-  margin-left: 1rem;
-} 
-
-.message > :nth-child(2){
-  margin-top: 1rem;
-}
-
-h3 ~ p{
-  margin-bottom: 2rem;
-}
-
-h4 ~ p{
-  margin-left: 2rem;
-  margin-bottom: 2rem;
-}
-
-ul{
-  margin-bottom: 1rem;;
+.error{
+  color: red;
 }

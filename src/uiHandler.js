@@ -8,6 +8,32 @@ const main = {
   conversationStart: false,
 };
 
+function createErrorMessage(){
+  const message = document.createElement("div");
+  message.classList.add("message");
+    
+  const error = document.createElement("span");
+  error.classList.add("error");
+  error.textContent = "Data Fetching Error: ";
+
+  const adviseOne = document.createElement("span");
+  adviseOne.textContent = "Try to Reload the page.";
+
+  const adviseTwo = document.createElement("p");
+  adviseTwo.textContent = "If error persist please try again later.";
+
+  const apology =  document.createElement("p");
+  apology.textContent = "Sorry for the incovenience."
+
+  message.appendChild(error);
+  message.appendChild(adviseOne);
+  message.appendChild(adviseTwo);
+  message.appendChild(apology);
+
+  return message;
+
+}
+
 function createLoadingAnimation() {
   const message = document.createElement("div");
   message.classList.add("message");
@@ -20,6 +46,10 @@ function createLoadingAnimation() {
   message.appendChild(spinner);
 
   return message;
+}
+
+function UIrenderErrorMessage(){
+  main.currentMessageContainer.appendChild(main.errorMessage);
 }
 
 function createNonExistingMeta(name){
@@ -39,6 +69,7 @@ function UIchatWindowInit() {
   main.chatWindow.style.minHeight = "200px";
   main.conversationStart = true;
   main.loadingAnimation = createLoadingAnimation();
+  main.errorMessage = createErrorMessage();
 }
 
 function UIrenderUserMessageBox(message) {
@@ -163,6 +194,7 @@ export {
   UIrenderUserMessageBox,
   UIrenderResponseMessageBox,
   UIstartLoadingAnimation,
+  UIrenderErrorMessage,
   UIrenderResponseMessageContent,
   UIremoveLoadingAnimation,
 };
