@@ -22,6 +22,16 @@ function createLoadingAnimation() {
   return message;
 }
 
+function createNonExistingMeta(name){
+  
+  const upperCasedName = name[0].toUpperCase() + name.slice(1);
+  return `<div class = message>
+        <h3>${upperCasedName}</h3>
+        <p>Inapplicable or Unavailable Information</p>
+      </div>`
+
+}
+
 function UIchatWindowInit() {
   if (main.conversationStart) return;
   main.chatWindow.removeChild(main.defaultGreeting);
@@ -58,9 +68,7 @@ export function modifyResponseObject(responseObject) {
   meta.forEach((property) => {
     metaResponseObject[property] = responseObj[property];
     if (metaResponseObject[property] === undefined)
-      metaResponseObject[property] = [
-        "Information Unavailable or Inapplicable",
-      ];
+      metaResponseObject[property] = createNonExistingMeta(property);
 
     return null;
   });

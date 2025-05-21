@@ -98,7 +98,4 @@ async function userMessageSubmit(event) {
 
 const db = firebase.firestore();
 docsInit(db);
-// UIchatWindowInit();
-// UIrenderResponseMessageBox();
-// UIstartLoadingAnimation();
 chatBox.addEventListener("submit", userMessageSubmit);
