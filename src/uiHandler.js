@@ -158,15 +158,11 @@ function renderSpecificMessageContent(responseObject) {
 }
 
 function UIrenderResponseMessageContent(responseObject) {
-  if (responseObject.meta === undefined || responseObject.meta.length === 0) {
+  if (responseObject.meta === undefined || responseObject.meta.length === 0) 
     renderMessageContent(responseObject);
-<<<<<<< HEAD
-  }
   else renderSpecificMessageContent(responseObject);
-=======
-  } else renderSpecificMessageContent(responseObject);
->>>>>>> 7ac005e2191da8fdc2c6637d2e9e4035520e2659
 }
+
 
 function UIrenderResponseMessageBox() {
   const messageBox = document.createElement("div");
@@ -194,9 +190,8 @@ function UIstartLoadingAnimation() {
 function UIremoveLoadingAnimation() {
   try {
     main.currentMessageContainer.removeChild(main.loadingAnimation);
-  } catch (error) {
-    return;
-  }
+  } catch (error){}
+  
 }
 
 function UIdisableInput() {
@@ -216,9 +211,6 @@ export {
   UIrenderErrorMessage,
   UIrenderResponseMessageContent,
   UIremoveLoadingAnimation,
-<<<<<<< HEAD
-=======
   UIdisableInput,
   UIenableInput,
->>>>>>> 7ac005e2191da8fdc2c6637d2e9e4035520e2659
 };

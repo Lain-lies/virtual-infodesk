@@ -110,7 +110,14 @@ async function userMessageSubmit(event) {
 }
 
 
+
 const db = firebase.firestore();
 docsInit(db);
+
+UIchatWindowInit();
+UIrenderResponseMessageBox();
+inqrGet("enrollmentIrregular").then((result) => {
+  UIrenderResponseMessageContent(result);
+})
 
 chatBox.addEventListener("submit", userMessageSubmit);
