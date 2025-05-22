@@ -15,21 +15,47 @@
 body {
   -webkit-font-smoothing: antialiased;
 }
-img, picture, video, canvas, svg {
+img,
+picture,
+video,
+canvas,
+svg {
   display: block;
   max-width: 100%;
 }
-input, button, textarea select {
+input,
+button,
+textarea select {
   font: inherit;
 }
-p,h1, h2, h3, h4, h5, h6 {
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   overflow-wrap: break-word;
 }
+<<<<<<< HEAD
 
 h1, h2, h3, h4, h5, h6 {
   text-wrap: wrap;
+=======
+p {
+  text-wrap: pretty;
 }
-#root, #__next {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+>>>>>>> 7ac005e2191da8fdc2c6637d2e9e4035520e2659
+}
+#root,
+#__next {
   isolation: isolate;
 }
 #default-greeting {
@@ -55,8 +81,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .response-message-box {
   padding: 1rem;
-  max-width: 1200px;
-  min-width: 100px;
+  max-width: 1000px;
   display: flex;
   gap: 0.5rem;
 }
@@ -68,6 +93,7 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 2rem;
   background-color: aliceblue;
   flex-shrink: 0;
+  background-color: white;
 }
 
 .user-message-container {
@@ -83,7 +109,6 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1.5rem;
   background-color: #73c2fb;
   border-radius: 1rem;
-  /* flex-grow: 1; */
 }
 
 input {
@@ -91,6 +116,7 @@ input {
   width: 80%;
   padding: 1rem;
   border-radius: 1rem;
+  border: 1px grey solid;
 }
 
 form {
@@ -100,6 +126,16 @@ form {
   margin: 0 6rem;
   min-width: 300px;
   padding: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+button[type="submit"] {
+  padding: 0 1rem;
+  border-radius: 1rem;
+  border: none;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
 }
 
 li {
@@ -122,16 +158,19 @@ li {
     transform: rotate(1turn);
   }
 }
+
 .spinner {
-  
+  width: 300px;
+  height: auto;
   animation: spin 1000ms;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 
-.error{
+.error {
   color: red;
 }
+<<<<<<< HEAD
 .message > :not(h2){
   
   margin-top: 1.5rem;
@@ -164,3 +203,56 @@ a{
 strong{
   font-weight: 650;
 }
+=======
+
+@media (max-width: 500px) {
+  #chat-window {
+    margin: 0;
+    margin-top: 10rem;
+  }
+
+  #default-greeting {
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  form {
+    margin: 0;
+    padding: 0;
+  }
+
+  .response-message-box {
+    max-width: 400px;
+  }
+
+  .message {
+    padding: 0.5rem;
+  }
+
+  .user-message-container,
+  .response-message-container {
+    font-size: 1rem;
+    padding: 0.5rem;
+  }
+
+  input {
+    overflow-y: auto;
+    text-wrap: wrap;
+    padding: 0.5rem;
+  }
+
+  input::placeholder {
+    text-wrap: wrap;
+  }
+
+  .avatar-container {
+    width: 30px;
+  }
+}
+
+button:hover {
+  cursor: pointer;
+  background-color: #73c2fb;
+}
+
+>>>>>>> 7ac005e2191da8fdc2c6637d2e9e4035520e2659

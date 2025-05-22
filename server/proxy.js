@@ -7,18 +7,19 @@ const PORT = 3000;
 
 app.use(cors());
 app.use(express.json());
-const token = "ya29.a0AW4XtxjxaKZSp1hScK5QErXv1-vW0klaovwzzbOvoQm7fBomNb4ebc_c40OF48uRg9u7M8tqzuF1pCnEbq89KtOVUCRA32hAp26f4t9_ijNhtQgCA2SW7b6-VihnLnytimtmRo6ryh_-5DimilgW2IUHbJuhMn7iMeqT5EQBszZYFVlmaCgYKARsSARcSFQHGX2MiDw7WYrYrxMCASB7u1qN_NQ0183";
+const token =
+  "ya29.a0AW4XtxgzqUQv-J7lkuYoUJDxrtD2tP5EvGDvI9Hpkmel1RJW7WyWI4M-_s-MaiTo6S124xeS0c_x0M4YGaFLL9I2ISe2Z52Jejk8D7oxrBLdnEIT2ulO4d7K_dXqj-hVQO0BjqIniMDyoa7jN40NnG5_a226PYtJfat0m4gxhbrudgaCgYKAQUSARcSFQHGX2MibHijPNyJbg-WDKrNY6Zn1w0181";
 
 app.post("/dialogflow", async (req, res) => {
   const dialogflowUrl = `https://dialogflow.googleapis.com/v2/projects/virtual-desk-virh/agent/sessions/123456789:detectIntent`;
 
   try {
     const response = await axios.post(dialogflowUrl, req.body, {
-    headers: {
+      headers: {
         Authorization: `Bearer ${token}`,
         "x-goog-user-project": "virtual-desk-virh",
-        "Content-Type": "application/json; charset=utf-8"
-        },
+        "Content-Type": "application/json; charset=utf-8",
+      },
     });
 
     console.log(response.data);

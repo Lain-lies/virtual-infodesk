@@ -6,12 +6,13 @@ const main = {
   chatWindow: document.querySelector("#chat-window"),
   defaultGreeting: document.querySelector("#default-greeting"),
   conversationStart: false,
+  input: document.querySelector("input"),
 };
 
-function createErrorMessage(){
+function createErrorMessage() {
   const message = document.createElement("div");
   message.classList.add("message");
-    
+
   const error = document.createElement("span");
   error.classList.add("error");
   error.textContent = "Data Fetching Error: ";
@@ -22,8 +23,8 @@ function createErrorMessage(){
   const adviseTwo = document.createElement("p");
   adviseTwo.textContent = "If error persist please try again later.";
 
-  const apology =  document.createElement("p");
-  apology.textContent = "Sorry for the incovenience."
+  const apology = document.createElement("p");
+  apology.textContent = "Sorry for the incovenience.";
 
   message.appendChild(error);
   message.appendChild(adviseOne);
@@ -31,7 +32,6 @@ function createErrorMessage(){
   message.appendChild(apology);
 
   return message;
-
 }
 
 function createLoadingAnimation() {
@@ -48,18 +48,16 @@ function createLoadingAnimation() {
   return message;
 }
 
-function UIrenderErrorMessage(){
+function UIrenderErrorMessage() {
   main.currentMessageContainer.appendChild(main.errorMessage);
 }
 
-function createNonExistingMeta(name){
-  
+function createNonExistingMeta(name) {
   const upperCasedName = name[0].toUpperCase() + name.slice(1);
   return `<div class = message>
         <h3>${upperCasedName}</h3>
         <p>Inapplicable or Unavailable Information</p>
-      </div>`
-
+      </div>`;
 }
 
 function UIchatWindowInit() {
@@ -90,7 +88,7 @@ function UIrenderUserMessageBox(message) {
   main.chatWindow.appendChild(messageBox);
 }
 
-export function modifyResponseObject(responseObject) {
+function modifyResponseObject(responseObject) {
   const responseObj = responseObject;
   const meta = responseObj.meta;
   delete responseObj.meta;
@@ -141,10 +139,11 @@ function renderSpecificMessageContent(responseObject) {
     unshownResponseObject[name] = responseObject[name];
     return null;
   });
-  
+
   console.log(unshownResponseObject);
 
-  if(Object.keys(unshownResponseObject).length === 0) // check if unshown is empty if true dont render button
+  if (Object.keys(unshownResponseObject).length === 0)
+    // check if unshown is empty if true dont render button
     return;
 
   const showButton = document.createElement("button");
@@ -159,10 +158,14 @@ function renderSpecificMessageContent(responseObject) {
 }
 
 function UIrenderResponseMessageContent(responseObject) {
-  if (responseObject.meta === undefined){
+  if (responseObject.meta === undefined || responseObject.meta.length === 0) {
     renderMessageContent(responseObject);
+<<<<<<< HEAD
   }
   else renderSpecificMessageContent(responseObject);
+=======
+  } else renderSpecificMessageContent(responseObject);
+>>>>>>> 7ac005e2191da8fdc2c6637d2e9e4035520e2659
 }
 
 function UIrenderResponseMessageBox() {
@@ -184,14 +187,25 @@ function UIrenderResponseMessageBox() {
   main.currentMessageContainer = messageContainer;
 }
 
-function UIstartLoadingAnimation(){
-
+function UIstartLoadingAnimation() {
   main.currentMessageContainer.appendChild(main.loadingAnimation);
-
 }
 
 function UIremoveLoadingAnimation() {
-  main.currentMessageContainer.removeChild(main.loadingAnimation);
+  try {
+    main.currentMessageContainer.removeChild(main.loadingAnimation);
+  } catch (error) {
+    return;
+  }
+}
+
+function UIdisableInput() {
+  main.input.value = "";
+  main.input.readOnly = true;
+}
+
+function UIenableInput() {
+  main.input.readOnly = false;
 }
 
 export {
@@ -202,4 +216,9 @@ export {
   UIrenderErrorMessage,
   UIrenderResponseMessageContent,
   UIremoveLoadingAnimation,
+<<<<<<< HEAD
+=======
+  UIdisableInput,
+  UIenableInput,
+>>>>>>> 7ac005e2191da8fdc2c6637d2e9e4035520e2659
 };
