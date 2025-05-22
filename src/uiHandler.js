@@ -161,8 +161,6 @@ function renderSpecificMessageContent(responseObject) {
 function UIrenderResponseMessageContent(responseObject) {
   if (responseObject.meta === undefined){
     renderMessageContent(responseObject);
-    console.log("this");
-
   }
   else renderSpecificMessageContent(responseObject);
 }
@@ -178,7 +176,6 @@ function UIrenderResponseMessageBox() {
   img.src = botAvatar;
   messageContainer.classList.add("response-message-container");
 
-  messageContainer.appendChild(main.loadingAnimation);
   avatarContainer.appendChild(img);
   messageBox.appendChild(avatarContainer);
   messageBox.appendChild(messageContainer);

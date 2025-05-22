@@ -13,7 +13,6 @@
   }
 }
 body {
-  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 img, picture, video, canvas, svg {
@@ -26,11 +25,9 @@ input, button, textarea select {
 p,h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
 }
-p {
-  text-wrap: pretty;
-}
+
 h1, h2, h3, h4, h5, h6 {
-  text-wrap: balance;
+  text-wrap: wrap;
 }
 #root, #__next {
   isolation: isolate;
@@ -46,7 +43,6 @@ h1, h2, h3, h4, h5, h6 {
   flex-direction: column;
   justify-content: center;
 }
-
 
 .user-message-box {
   padding: 1rem;
@@ -135,4 +131,36 @@ li {
 
 .error{
   color: red;
+}
+.message > :not(h2){
+  
+  margin-top: 1.5rem;
+  margin-left: 2rem;
+}
+
+.message h3 + div{
+  padding-left: 1rem;
+}
+.message h3 + div > p{
+  padding: 1rem;
+}
+.message .outer-list li{
+  margin-left: 1.5rem;
+}
+
+.message li > p{
+  margin-top: 1rem;
+  margin-left: 1rem;
+}
+
+p{
+  text-align: justify;
+}
+
+a{
+  text-decoration: none;
+}
+
+strong{
+  font-weight: 650;
 }
