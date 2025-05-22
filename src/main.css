@@ -88,6 +88,7 @@ h6 {
   border-radius: 2rem;
   background-color: aliceblue;
   flex-shrink: 0;
+  background-color: white;
 }
 
 .user-message-container {
@@ -110,6 +111,7 @@ input {
   width: 80%;
   padding: 1rem;
   border-radius: 1rem;
+  border: 1px grey solid;
 }
 
 form {
@@ -119,6 +121,16 @@ form {
   margin: 0 6rem;
   min-width: 300px;
   padding: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+button[type="submit"] {
+  padding: 0 1rem;
+  border-radius: 1rem;
+  border: none;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
 }
 
 li {
@@ -141,6 +153,7 @@ li {
     transform: rotate(1turn);
   }
 }
+
 .spinner {
   width: 300px;
   height: auto;
@@ -197,3 +210,9 @@ li {
     width: 30px;
   }
 }
+
+button:hover {
+  cursor: pointer;
+  background-color: #73c2fb;
+}
+
