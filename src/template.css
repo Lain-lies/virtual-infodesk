@@ -1,11 +1,16 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap");
+
 *,
 *::before,
 *::after {
+  font-family: "Roboto Mono", sans-serif;
+  font-weight: 350;
   box-sizing: border-box;
+  list-style-type: none;
+  text-decoration: none;
 }
 * {
   margin: 0;
-  font-family: sans-serif;
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -52,15 +57,91 @@ h6 {
   isolation: isolate;
 }
 
-
-h1{
-    color: blue;
-    font-size: 2rem;
-}
-span{
-    color: red;
-    font-size: 1.6rem;
-    margin-right: 2px;
+body {
+  height: 100vh;
+  background-image: url("./imgs/indexbg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
+main {
+  display: flex;
+  justify-content: space-between;
+  /* padding-bottom: rem; */
+}
 
+main #logo-container {
+  margin-left: 1rem;
+  width: 80px;
+  height: auto;
+}
+
+main a {
+  margin-top: 1.5rem;
+  margin-right: 1rem;
+}
+
+.branding {
+  font-weight: 350;
+  align-self: center;
+  margin-top: 12rem;
+}
+
+.branding h1 {
+  color: #01507e;
+  font-size: 5rem;
+  text-align: center;
+}
+
+.branding span {
+  font-size: 4.5rem;
+  margin-right: 2px;
+}
+
+.branding h2 {
+  font-size: 1.2rem;
+}
+
+/* firebaseui overrides */
+
+#firebaseui-auth-container {
+  margin-top: 2rem;
+}
+
+.firebaseui-idp-button {
+  border: #01507e 1px solid;
+  border-radius: 2rem;
+  padding: 0.3rem 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.firebaseui-idp-text-short,
+.firebaseui-card-footer {
+  display: none;
+}
+
+.firebaseui-idp-text-long {
+  display: flex;
+  align-items: center;
+  margin-left: 0.5rem;
+}
+
+.firebaseui-idp-list {
+  padding: 0;
+}
+
+.firebaseui-list-item {
+  display: flex;
+  justify-content: center;
+}
+
+.firebaseui-idp-icon-wrapper {
+  width: 2rem;
+  height: auto;
+}
+
+button:hover {
+  cursor: pointer;
+}
