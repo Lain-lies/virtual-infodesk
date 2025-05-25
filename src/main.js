@@ -28,7 +28,7 @@ const firebaseApp = firebase.initializeApp({
 
 async function getIntent(message) {
   try {
-    const response = await fetch("http://localhost:3000/dialogflow", {
+    const response = await fetch("https://dialogflow-proxy.onrender.com/dialogflow", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -109,15 +109,7 @@ async function userMessageSubmit(event) {
   UIenableInput();
 }
 
-
-
 const db = firebase.firestore();
 docsInit(db);
-
-UIchatWindowInit();
-UIrenderResponseMessageBox();
-inqrGet("enrollmentIrregular").then((result) => {
-  UIrenderResponseMessageContent(result);
-})
 
 chatBox.addEventListener("submit", userMessageSubmit);
