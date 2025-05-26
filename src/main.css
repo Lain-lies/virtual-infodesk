@@ -39,7 +39,12 @@ h6 {
   overflow-wrap: break-word;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   text-wrap: wrap;
 }
 #root,
@@ -75,7 +80,7 @@ nav a {
 }
 
 #chat-window {
-  min-width: 350px; 
+  min-width: 350px;
   border-radius: 0.5rem;
   margin: 10rem 6rem 1rem 6rem;
   display: flex;
@@ -93,7 +98,7 @@ nav a {
 
 .response-message-box {
   padding: 1rem;
-  max-width: 1500px;
+  max-width: 1200px;
   display: flex;
   gap: 0.5rem;
 }
@@ -117,9 +122,9 @@ nav a {
 }
 
 .response-message-container {
-  padding: 1rem;
+  padding: 0 1rem;
   font-size: 1.5rem;
-  background-color: #73c2fb;
+  background-color: white;
   border-radius: 1rem;
 }
 
@@ -140,8 +145,7 @@ form {
   display: flex;
   justify-content: center;
   gap: 0.5rem;
-  transition: transform 500ms;
-  
+  transition: transform 2s;
 }
 
 button[type="submit"] {
@@ -157,6 +161,12 @@ li {
 
 .message {
   padding: 1rem;
+  background-color: #73c2fb;
+  border-radius: 1rem;
+}
+
+.message:first-child ~ * {
+  margin-top: 1rem;
 }
 
 .response-message-container > button {
@@ -183,34 +193,42 @@ li {
   color: red;
 }
 
-.message > :not(h2){
+.message > :not(h2) {
   margin-top: 1.5rem;
   margin-left: 1rem;
 }
 
-.message h3 + div > p{
+.message h3 + div > p {
   padding: 1rem;
 }
 
-.message li > p{
+.message li > p {
   margin-top: 1rem;
   margin-left: 1rem;
 }
 
-p{
+.message li {
+  margin-left: 1rem;
+}
+
+.inner-list,
+.outer-list {
+  padding-left: 3rem;
+}
+
+p {
   text-align: justify;
 }
 
-a{
+a {
   text-decoration: none;
 }
 
-strong{
+strong {
   font-weight: 650;
 }
 
 @media (max-width: 500px) {
-
   #chat-window {
     margin: 0;
     margin-top: 10rem;
@@ -246,20 +264,22 @@ strong{
     width: 30px;
   }
 
-  .message > :not(h2){
+  .message > :not(h2) {
     margin-top: 0.5rem;
     margin-left: 0.5rem;
   }
 
-  ol,
-  ul{
-    padding-left: 1.5rem;
+  .inner-list {
+    padding-left: 0.5rem;
   }
 
-  li{
+  .outer-list {
+    padding-left: 1.2rem;
+  }
+
+  li {
     padding: 0.3rem;
   }
-
 }
 
 button:hover {
@@ -267,19 +287,20 @@ button:hover {
   background-color: #73c2fb;
 }
 
-p{
+/* h2,
+h3,
+p,
+span,
+li {
   width: 100%;
   overflow: hidden;
   text-wrap: wrap;
   animation: typing 2s;
-
 }
 
-@keyframes typing{
-  from{
-    text-wrap: nowrap;
+@keyframes typing {
+  from {
     width: 0%;
+    text-wrap: nowrap;
   }
-
-}
-
+} */

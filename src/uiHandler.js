@@ -56,18 +56,17 @@ function createNonExistingMeta(name) {
 }
 
 function UIHandlerInit() {
-  main.chatWindow= document.querySelector("#chat-window");
-  main.defaultGreeting= document.querySelector("#default-greeting");
-  main.conversationStart= false;
+  main.chatWindow = document.querySelector("#chat-window");
+  main.defaultGreeting = document.querySelector("#default-greeting");
+  main.conversationStart = false;
   main.form = document.querySelector("form");
-  main.input= document.querySelector("input");
+  main.input = document.querySelector("input");
   main.conversationStart = true;
   main.loadingAnimation = createLoadingAnimation();
   main.errorMessage = createErrorMessage();
 }
 
-function UIChatStarted(){
-
+function UIChatStarted() {
   main.chatWindow.removeChild(main.defaultGreeting);
   main.form.style.transform = "translate(0, 50%)";
 }
@@ -105,6 +104,19 @@ function modifyResponseObject(responseObject) {
   });
 
   return metaResponseObject;
+}
+
+function getOrderNumber(property) {
+  switch (property) {
+    case "guidelines":
+      return 1;
+    case "procedures":
+      return 2;
+    case "location":
+      return 3;
+    case "fee":
+      return 4;
+  }
 }
 
 function renderMessageContent(responseObject) {
@@ -160,11 +172,10 @@ function renderSpecificMessageContent(responseObject) {
 }
 
 function UIrenderResponseMessageContent(responseObject) {
-  if (responseObject.meta === undefined || responseObject.meta.length === 0) 
+  if (responseObject.meta === undefined || responseObject.meta.length === 0)
     renderMessageContent(responseObject);
   else renderSpecificMessageContent(responseObject);
 }
-
 
 function UIrenderResponseMessageBox() {
   const messageBox = document.createElement("div");
@@ -192,8 +203,7 @@ function UIstartLoadingAnimation() {
 function UIremoveLoadingAnimation() {
   try {
     main.currentMessageContainer.removeChild(main.loadingAnimation);
-  } catch (error){}
-  
+  } catch (error) {}
 }
 
 function UIdisableInput() {

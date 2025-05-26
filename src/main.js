@@ -29,7 +29,9 @@ const firebaseApp = firebase.initializeApp({
 
 async function getIntent(message) {
   try {
-    const response = await fetch("https://dialogflow-proxy.onrender.com/dialogflow", {
+    //http://localhost:3000/dialogflow
+    //https://dialogflow-proxy.onrender.com/dialogflow
+    const response = await fetch("http://localhost:3000/dialogflow", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -107,7 +109,7 @@ async function userMessageSubmit(event) {
 
   UIenableInput();
 }
-function chatStart(){
+function chatStart() {
   UIChatStarted();
   chatBox.removeEventListener("submit", chatStart);
 }
@@ -117,4 +119,3 @@ docsInit(db);
 UIHandlerInit();
 chatBox.addEventListener("submit", chatStart);
 chatBox.addEventListener("submit", userMessageSubmit);
-
