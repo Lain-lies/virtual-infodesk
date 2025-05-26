@@ -34,4 +34,8 @@ const uiConfig = {
   privacyPolicyUrl: "#",
 };
 
+firebase.auth().onAuthStateChanged((user) => {
+  console.log("Auth status:", user); // Should NOT be null
+});
+
 ui.start("#firebaseui-auth-container", uiConfig);

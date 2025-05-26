@@ -245,12 +245,12 @@ strong {
   }
 
   .response-message-box {
-    max-width: 350px;
+    max-width: 380px;
     gap: 0.3rem;
   }
 
   .message {
-    padding: 0.5rem;
+    padding: 0.6rem;
   }
 
   .user-message-container,
@@ -259,7 +259,9 @@ strong {
     padding: 0.5rem;
     line-height: 1.5;
   }
-
+  .user-message-container{
+    padding: 0.5 1rem;
+  }
   .avatar-container {
     width: 30px;
   }

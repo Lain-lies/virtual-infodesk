@@ -1,5 +1,6 @@
 import firebase from "firebase/compat/app";
 import "firebase/compat/firestore";
+import "firebase/compat/auth";
 import "./main.css";
 import { docsInit, docsGet, inqrGet } from "./docsHandler.js";
 
@@ -17,6 +18,7 @@ import {
 } from "./uiHandler.js";
 
 const chatBox = document.querySelector("form");
+
 const firebaseApp = firebase.initializeApp({
   apiKey: "AIzaSyDmj85RCWEhIO3SzMOePxFs8msNzjZzXOI",
   authDomain: "virtual-desk-be.firebaseapp.com",
@@ -67,7 +69,6 @@ function infoTypeParser(raw) {
     meta: parameters[0],
   };
 }
-
 async function infoHandler(intentData) {
   switch (intentData.type) {
     case "DOCS": {
@@ -114,8 +115,20 @@ function chatStart() {
   chatBox.removeEventListener("submit", chatStart);
 }
 
-const db = firebase.firestore();
-docsInit(db);
-UIHandlerInit();
-chatBox.addEventListener("submit", chatStart);
-chatBox.addEventListener("submit", userMessageSubmit);
+
+firebase.auth().onAuthStateChanged(async (user) => {
+  if (user) {
+    console.log("Authenticated:", user.uid);
+
+    const db = firebase.firestore();
+    UIHandlerInit();
+    docsInit(db);
+
+    chatBox.addEventListener("submit", chatStart);
+    chatBox.addEventListener("submit", userMessageSubmit);
+
+  } else {
+    console.warn("User is not signed in.");
+    window.location.href = "index.html"; 
+  }
+});

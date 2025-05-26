@@ -159,7 +159,6 @@ function renderSpecificMessageContent(responseObject) {
     return null;
   });
 
-  console.log(unshownResponseObject);
 
   if (Object.keys(unshownResponseObject).length === 0)
     // check if unshown is empty if true dont render button

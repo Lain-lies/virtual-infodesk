@@ -3,7 +3,7 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 module.exports = {
   entry: {
-    // index: "./src/index.js",
+    index: "./src/index.js",
     main: "./src/main.js",
   },
 
@@ -14,14 +14,14 @@ module.exports = {
   },  
   
   plugins: [
-    // new HtmlWebpackPlugin({
-    //   filename: "index.html",
-    //   template: "./src/template.html", 
-    //   chunks: ["index"], 
-    // }), 
-
     new HtmlWebpackPlugin({
       filename: "index.html",
+      template: "./src/template.html", 
+      chunks: ["index"], 
+    }), 
+
+    new HtmlWebpackPlugin({
+      filename: "main.html",
       template: "./src/main.html",
       chunks: ["main"] ,
     }),
