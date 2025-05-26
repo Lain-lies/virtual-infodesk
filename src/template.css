@@ -67,25 +67,37 @@ body {
 
 main {
   display: flex;
-  justify-content: space-between;
-  /* padding-bottom: rem; */
+  justify-content: center;
+  min-width: 350px;
+  margin-top: 10rem;
 }
 
-main #logo-container {
+nav {
+  display: flex;
+  justify-content: space-between;
+  min-width: 350px;
+}
+
+nav #logo-container {
+  margin-top: 0.5rem;
   margin-left: 1rem;
-  width: 80px;
+  min-width: 80px;
+  max-width: 120px;
   height: auto;
 }
 
-main a {
-  margin-top: 1.5rem;
+nav #logo-container img {
+  min-width: 80px;
+}
+
+nav a {
+  align-self: center;
   margin-right: 1rem;
 }
 
 .branding {
   font-weight: 350;
   align-self: center;
-  margin-top: 12rem;
 }
 
 .branding h1 {
@@ -99,20 +111,22 @@ main a {
   margin-right: 2px;
 }
 
-.branding h2 {
+.branding h2, #text-resp{
   font-size: 1.2rem;
+  text-align: center;
 }
 
 /* firebaseui overrides */
 
 #firebaseui-auth-container {
   margin-top: 2rem;
+  min-width: 350px;
 }
 
 .firebaseui-idp-button {
   border: #01507e 1px solid;
   border-radius: 2rem;
-  padding: 0.3rem 1rem;
+  padding: 0.5rem 0.8rem;
   display: flex;
   justify-content: center;
 }
@@ -145,3 +159,36 @@ main a {
 button:hover {
   cursor: pointer;
 }
+
+@media (max-width: 500px) {
+  main #logo-container {
+    margin-left: 0.5rem;
+  }
+  .branding h1 {
+    font-size: 4rem;
+  }
+
+  #text-resp{
+    display: block;
+  }
+
+  .branding span {
+    font-size: 3.5rem;
+  }
+
+  .branding h2,
+  #text-resp {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .firebaseui-idp-button {
+    padding: 1rem;
+  }
+
+  .firebaseui-idp-text-long {
+    display: none;
+  }
+
+}
+
