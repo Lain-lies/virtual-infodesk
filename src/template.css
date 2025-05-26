@@ -69,7 +69,7 @@ main {
   display: flex;
   justify-content: center;
   min-width: 350px;
-  margin-top: 10rem;
+  margin-top: 15rem;
 }
 
 nav {
@@ -161,6 +161,10 @@ button:hover {
 }
 
 @media (max-width: 500px) {
+  
+  main{
+    margin-top: 10rem;
+  }
   main #logo-container {
     margin-left: 0.5rem;
   }
@@ -190,5 +194,11 @@ button:hover {
     display: none;
   }
 
+}
+
+@media (max-width: 1000px) {
+  .branding h2{
+      padding: 0.5rem;
+  }
 }
 
