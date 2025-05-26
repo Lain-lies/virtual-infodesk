@@ -2,12 +2,7 @@ import botAvatar from "./imgs/AiCCT.svg";
 import userAvatar from "./imgs/user.svg";
 import spinnerImage from "./imgs/spinner.svg";
 
-const main = {
-  chatWindow: document.querySelector("#chat-window"),
-  defaultGreeting: document.querySelector("#default-greeting"),
-  conversationStart: false,
-  input: document.querySelector("input"),
-};
+const main = {};
 
 function createErrorMessage() {
   const message = document.createElement("div");
@@ -60,14 +55,21 @@ function createNonExistingMeta(name) {
       </div>`;
 }
 
-function UIchatWindowInit() {
-  if (main.conversationStart) return;
-  main.chatWindow.removeChild(main.defaultGreeting);
-  main.chatWindow.style.paddingBottom = "50px";
-  main.chatWindow.style.minHeight = "200px";
+function UIHandlerInit() {
+  main.chatWindow= document.querySelector("#chat-window");
+  main.defaultGreeting= document.querySelector("#default-greeting");
+  main.conversationStart= false;
+  main.form = document.querySelector("form");
+  main.input= document.querySelector("input");
   main.conversationStart = true;
   main.loadingAnimation = createLoadingAnimation();
   main.errorMessage = createErrorMessage();
+}
+
+function UIChatStarted(){
+
+  main.chatWindow.removeChild(main.defaultGreeting);
+  main.form.style.transform = "translate(0, 50%)";
 }
 
 function UIrenderUserMessageBox(message) {
@@ -204,7 +206,8 @@ function UIenableInput() {
 }
 
 export {
-  UIchatWindowInit,
+  UIHandlerInit,
+  UIChatStarted,
   UIrenderUserMessageBox,
   UIrenderResponseMessageBox,
   UIstartLoadingAnimation,

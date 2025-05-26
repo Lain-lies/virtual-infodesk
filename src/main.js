@@ -4,7 +4,8 @@ import "./main.css";
 import { docsInit, docsGet, inqrGet } from "./docsHandler.js";
 
 import {
-  UIchatWindowInit,
+  UIHandlerInit,
+  UIChatStarted,
   UIrenderUserMessageBox,
   UIrenderResponseMessageBox,
   UIstartLoadingAnimation,
@@ -44,7 +45,7 @@ async function getIntent(message) {
     const data = await response.json();
     return data.queryResult;
   } catch (error) {
-    console.log(error);
+    return error;
   }
 }
 
@@ -88,8 +89,6 @@ async function userMessageSubmit(event) {
   event.preventDefault();
   const messageData = new FormData(chatBox);
   const message = [...messageData.values()][0];
-
-  UIchatWindowInit();
   UIrenderUserMessageBox(message);
   UIdisableInput();
   UIrenderResponseMessageBox();
@@ -108,8 +107,14 @@ async function userMessageSubmit(event) {
 
   UIenableInput();
 }
+function chatStart(){
+  UIChatStarted();
+  chatBox.removeEventListener("submit", chatStart);
+}
 
 const db = firebase.firestore();
 docsInit(db);
-
+UIHandlerInit();
+chatBox.addEventListener("submit", chatStart);
 chatBox.addEventListener("submit", userMessageSubmit);
+
