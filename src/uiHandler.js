@@ -116,6 +116,9 @@ function getOrderNumber(property) {
       return 3;
     case "fee":
       return 4;
+    default:
+      return 0;
+
   }
 }
 
@@ -124,10 +127,12 @@ function renderMessageContent(responseObject) {
   delete responseObj.meta;
 
   let compiled = "";
-  const content = Object.values(responseObj);
+  const content = Object.getOwnPropertyNames(responseObj);
+  
+  content.sort((a, b) => getOrderNumber(a) - getOrderNumber(b));
 
   for (let i = 0; i < content.length; i++) {
-    compiled += content[i];
+    compiled += responseObj[content[i]];
   }
 
   main.currentMessageContainer.innerHTML += compiled;
