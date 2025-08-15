@@ -4,6 +4,7 @@ import "firebase/compat/auth";
 import "./main.css";
 import { docsInit, docsGet, inqrGet } from "./docsHandler.js";
 
+
 import {
   UIHandlerInit,
   UIChatStarted,
@@ -33,7 +34,7 @@ async function getIntent(message) {
   try {
     //http://localhost:3000/dialogflow
     //https://dialogflow-proxy.onrender.com/dialogflow
-    const response = await fetch("http://localhost:3000/dialogflow", {
+    const response = await fetch("https://dialogflow-proxy.onrender.com/dialogflow", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -132,3 +133,6 @@ firebase.auth().onAuthStateChanged(async (user) => {
     window.location.href = "index.html"; 
   }
 });
+
+alert('AiCCT demo mode\n\nInformation behind this chatbot are related to my campus only\n\nQuery Examples:\n How to get summary of grades?\n How to apply for graduation\n How to Shift Course');
+
