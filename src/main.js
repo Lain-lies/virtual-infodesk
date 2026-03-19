@@ -4,7 +4,6 @@ import "firebase/compat/auth";
 import "./main.css";
 import { docsInit, docsGet, inqrGet } from "./docsHandler.js";
 
-
 import {
   UIHandlerInit,
   UIChatStarted,
@@ -34,18 +33,21 @@ async function getIntent(message) {
   try {
     //http://localhost:3000/dialogflow
     //https://dialogflow-proxy.onrender.com/dialogflow
-    const response = await fetch("https://dialogflow-proxy.onrender.com/dialogflow", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        query_input: {
-          text: {
-            text: message,
-            language_code: "en-US",
+    const response = await fetch(
+      "https://dialogflow-proxy.onrender.com/dialogflow",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          query_input: {
+            text: {
+              text: message,
+              language_code: "en-US",
+            },
           },
-        },
-      }),
-    });
+        }),
+      },
+    );
 
     const data = await response.json();
     return data.queryResult;
@@ -116,7 +118,6 @@ function chatStart() {
   chatBox.removeEventListener("submit", chatStart);
 }
 
-
 firebase.auth().onAuthStateChanged(async (user) => {
   if (user) {
     console.log("Authenticated:", user.uid);
@@ -127,12 +128,8 @@ firebase.auth().onAuthStateChanged(async (user) => {
 
     chatBox.addEventListener("submit", chatStart);
     chatBox.addEventListener("submit", userMessageSubmit);
-
   } else {
     console.warn("User is not signed in.");
-    window.location.href = "index.html"; 
+    window.location.href = "index.html";
   }
 });
-
-alert('AiCCT demo mode\n\nInformation behind this chatbot are related to my campus only\n\nQuery Examples:\n How to get summary of grades?\n How to apply for graduation\n How to Shift Course');
-
